@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drum Multitool</title>
+<meta name="description" content="3 in 1 for drummers: a drummer metronome, a drum kit tuner and a pattern editor that writes real drum notation, with setlists for gigs.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<!-- Source: guide/pages/home.html, built into site/index.html by guide/build.py. Edit the source, not site/. -->
+<style>
+.tool { display: flex; flex-direction: column; gap: 10px; }
+.tool img { width: 100%; max-width: 200px; margin: 4px auto 0; display: block; border-radius: 14px; border: 2px solid #5a463f; }
+.tool a { margin-top: auto; }
+.band { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; background: var(--band); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 0 0 24px; }
+.band img { width: 120px; border-radius: 12px; border: 2px solid #5a463f; display: block; }
+.band p { margin: 0; color: var(--muted); font-size: .95rem; }
+@media (max-width: 520px) { .band { grid-template-columns: 1fr; } .band img { margin: 0 auto; } }
+h2 { clear: both; padding-top: 6px; }
+.fig { float: right; width: 220px; margin: 4px 0 16px 26px; }
+.fig img, .shots img { width: 100%; display: block; border-radius: 16px; border: 2px solid #5a463f; }
+figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; margin: 14px 0 20px; clear: both; }
+.after { clear: both; }
+@media (max-width: 600px) { .fig { float: none; width: 75%; margin: 12px auto; } .shots { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="icon.png" alt="">
+    <div>
+      <h1>Drum Multitool</h1>
+      <p class="lead muted">3 in 1 for drummers</p>
+    </div>
+  </div>
+
+  <p class="lead">A drummer metronome, a drum kit tuner and a pattern editor that writes real
+  drum notation, in one app. Not a general music app with a drum mode: every part of it is
+  built only for drummers.</p>
+
+  <div class="tools">
+    <div class="tool">
+      <h3>Drummer metronome</h3>
+      <p>A tempo dial with tap tempo, 1–12 beats, 2–8 notes per beat with swing, accents and
+      silent beats, 15 click sounds, voice count and gap bars, on a click that never drifts.</p>
+      <img src="img/guide/metronome.jpg" alt="The metronome" loading="lazy">
+      <a href="metronome/">How the metronome works ›</a>
+    </div>
+    <div class="tool">
+      <h3>Drum kit tuner</h3>
+      <p>Finds a drum's true fundamental, not an overtone. Tune the whole kit by intervals,
+      top and bottom heads, lug by lug, with reference tones.</p>
+      <img src="img/guide/tuner.jpg" alt="The drum kit tuner" loading="lazy">
+      <a href="tuner/">How the tuner works ›</a>
+    </div>
+    <div class="tool">
+      <h3>Pattern editor</h3>
+      <p>Tap in grooves and whole songs, see them as drum notation, hear them on recorded
+      kits. Flams, drags, rolls, tuplets, song sections and MusicXML import and export.</p>
+      <img src="img/guide/patterns-score.jpg" alt="The pattern editor" loading="lazy">
+      <a href="patterns/">How the pattern editor works ›</a>
+    </div>
+  </div>
+
+  <div class="band">
+    <img src="img/guide/setlists-strip.jpg" alt="Playing a setlist" loading="lazy">
+    <div>
+      <h3>And setlists for the gig</h3>
+      <p>Save each song's metronome settings or pattern, put them in order, and step through
+      the set: the song now and the next always in view.
+      <a href="setlists/">How setlists work ›</a></p>
+    </div>
+  </div>
+
+  <ul class="facts">
+    <li>No ads</li>
+    <li>No account</li>
+    <li>Works offline</li>
+    <li>Everything unlocked for 14 days</li>
+  </ul>
+
+  <p class="muted">Coming soon for Android on Google Play, and for iPhone on the App Store.</p>
+
+  <footer>
+    <a href="guide/">User guide</a>
+    <a href="privacy/">Privacy policy</a>
+    <a href="mailto:drummultitool@gmail.com">Contact</a>
+  </footer>
+</main>
+</body>
+</html>

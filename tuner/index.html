@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuner: Drum Multitool user guide</title>
+<meta name="description" content="How Drum Multitool's drum tuner works: the note of each drum, heads and lugs, the Ring, Steady and Clean meters, and planning how your kit should sound.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+main { max-width: 860px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 8px; }
+h2 { scroll-margin-top: 16px; }
+.top { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: start; margin: 20px 0; }
+@media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } }
+.shot { position: relative; width: 100%; max-width: 300px; margin: 0 auto; }
+.shot img { width: 100%; display: block; border-radius: 22px; border: 2px solid #5a463f; }
+.shot .n { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #1a1210; }
+ol.key { list-style: none; padding: 0; margin: 0; }
+ol.key li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #ffb4a0; color: #1a1210; font-weight: 700; font-size: 12px; }
+.pro { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0 5px; vertical-align: 2px; margin-left: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 8px 0 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.sounds { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.sounds li { background: var(--band); border: 1px solid var(--line); border-radius: 16px; padding: 2px 10px; font-size: .92rem; }
+h2 { clear: both; padding-top: 6px; }
+.fig { float: right; width: 220px; margin: 4px 0 16px 26px; }
+.fig img, .shots img { width: 100%; display: block; border-radius: 16px; border: 2px solid #5a463f; }
+figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; margin: 14px 0 20px; clear: both; }
+.after { clear: both; }
+@media (max-width: 600px) { .fig { float: none; width: 75%; margin: 12px auto; } .shots { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="../icon.png" alt="">
+    <div>
+      <h1>Tuner</h1>
+      <p class="lead muted">Hear what note each drum really makes, even out the heads and lugs, and tune the whole kit to a plan.</p>
+    </div>
+  </div>
+  <p class="muted"><a href="../guide/">User guide</a> › Tuner · Written for version 0.1.366.</p>
+
+  <nav class="toc">
+    <a href="#screen">The screen</a><a href="#tune">Tuning a drum</a><a href="#heads">Heads</a><a href="#lugs">Lugs</a><a href="#meters">Ring, Steady, Clean</a><a href="#plan">Your plan</a><a href="#mic">The microphone</a><a href="#tips">Tips</a><a href="#pro">Free and Pro</a>
+  </nav>
+
+  <h2 id="screen">The screen</h2>
+  <div class="top">
+    <div class="shot">
+      <img src="../img/guide/tuner.jpg" alt="The tuner, numbered">
+      <span class="n" style="left:62%;top:13%">1</span>
+      <span class="n" style="left:27%;top:22%">2</span>
+      <span class="n" style="left:3.5%;top:24.3%">3</span>
+      <span class="n" style="left:14%;top:27%">4</span>
+      <span class="n" style="left:78%;top:29%">5</span>
+      <span class="n" style="left:47%;top:36%">6</span>
+      <span class="n" style="left:58.5%;top:33.3%">7</span>
+      <span class="n" style="left:97%;top:33.3%">8</span>
+      <span class="n" style="left:58%;top:40.5%">9</span>
+      <span class="n" style="left:24.5%;top:44%">10</span>
+      <span class="n" style="left:95%;top:75.5%">11</span>
+    </div>
+    <ol class="key">
+      <li><span class="n">1</span><span><b>The note</b> the drum makes. Green when it's on its goal.</span></li>
+      <li><span class="n">2</span><span><b>Hz and cents</b>, the goal (◎), and ▶ to hear the goal. Hold ▶ to keep it sounding.</span></li>
+      <li><span class="n">3</span><span><b>Ring, Steady, Clean</b>: how the hit sounded.</span></li>
+      <li><span class="n">4</span><span><b>The microphone.</b> Tap to choose another.</span></li>
+      <li><span class="n">5</span><span><b>What the mic hears</b>, with a mark for each hit.</span></li>
+      <li><span class="n">6</span><span><b>What you're tuning</b>: the drum, a head, or the lugs.</span></li>
+      <li><span class="n">7</span><span><b>Tune or Settings</b>: listen, or plan how the kit should sound.</span></li>
+      <li><span class="n">8</span><span><b>Clear</b> what was heard (the plan stays).</span></li>
+      <li><span class="n">9</span><span><b>Your kit</b>, seen from the throne. The drum you're tuning is lit.</span></li>
+      <li><span class="n">10</span><span><b>Intervals</b> between toms.</span></li>
+      <li><span class="n">11</span><span><b>⚓</b> the start tom the others count from.</span></li>
+    </ol>
+  </div>
+
+  <h2 id="tune">Tuning a drum</h2>
+  <ol class="steps">
+    <li>Tap a drum on the kit to pick it.</li>
+    <li>Hit it in the middle, as you play, and let it ring.</li>
+    <li>The note shows big. If the drum has a goal, <b>↑</b> means tighten and <b>↓</b> means loosen; green means it's there.</li>
+    <li>Every drum you hit keeps its note on the kit, so you can see the whole kit at once.</li>
+  </ol>
+  <p>Tap empty space on the kit for a plain tuner, with no drum picked.</p>
+  <p>A new kit has no plan: the tuner just shows the notes. Once two or more toms are heard, the intervals between them show too.</p>
+
+  <h2 id="heads">Heads<span class="pro">PRO</span></h2>
+  <div class="fig"><figure><a href="../img/guide/tuner-heads.jpg" target="_blank"><img src="../img/guide/tuner-heads.jpg" alt="Heads: the top and bottom of each drum" loading="lazy"></a><figcaption>Heads: the top and bottom of each drum</figcaption></figure></div>
+  <p>Tune each head on its own, the top against the bottom.</p>
+  <ol class="steps">
+    <li>Tap the half circle (the middle button of the three).</li>
+    <li>Tap the top or bottom half of a drum to pick that head.</li>
+    <li>Mute the other head with a hand or a cloth, and hit in the middle.</li>
+  </ol>
+  <p>Each drum then shows both heads' notes and the interval between them, and the drum's own note small by its size.</p>
+
+  <h2 id="lugs">Lugs<span class="pro">PRO</span></h2>
+  <div class="fig"><figure><a href="../img/guide/tuner-lugs.jpg" target="_blank"><img src="../img/guide/tuner-lugs.jpg" alt="Lugs: this lug is 0.4 Hz above the first" loading="lazy"></a><figcaption>Lugs: this lug is 0.4 Hz above the first</figcaption></figure></div>
+  <p>Even out a head lug by lug.</p>
+  <ol class="steps">
+    <li>Tap the dashed circle (the third button).</li>
+    <li>Tap lightly near the first lug. That's the reference.</li>
+    <li>Tap near each of the other lugs. The big number shows how far off the first it is, in Hz: tighten if it's below, loosen if it's above.</li>
+    <li>Tap the reference to start again; ▶ plays it.</li>
+  </ol>
+
+  <h2 id="meters">Ring, Steady, Clean</h2>
+  <p>Once a hit has rung out, three small meters say how it sounded, measured on the drum's own note only (not the stick, the snare wires or other drums):</p>
+  <ul>
+    <li><b>Ring</b>: how long it rings. A choked drum rings short.</li>
+    <li><b>Steady</b>: whether the pitch holds as it rings, or bends down.</li>
+    <li><b>Clean</b>: whether it rings evenly, or warbles (two notes beating against each other, often an uneven head).</li>
+  </ul>
+  <p>They hold their reading: a new hit dims the last until its own arrives, and a tick under each meter marks the hit before, so you can see whether a turn made it better. Hold a finger on them to see the values in words.</p>
+
+  <h2 id="plan">Your plan</h2>
+  <p>A plan says how you want the kit to sound. It's optional. Tap the <b>gear</b> for Settings.</p>
+  <div class="shots"><figure><a href="../img/guide/tuner-settings.jpg" target="_blank"><img src="../img/guide/tuner-settings.jpg" alt="Settings: the plan on the kit" loading="lazy"></a><figcaption>Settings: the plan on the kit</figcaption></figure><figure><a href="../img/guide/tuner-drum.jpg" target="_blank"><img src="../img/guide/tuner-drum.jpg" alt="Tap a drum: its size and goal" loading="lazy"></a><figcaption>Tap a drum: its size and goal</figcaption></figure><figure><a href="../img/guide/tuner-kit.jpg" target="_blank"><img src="../img/guide/tuner-kit.jpg" alt="Kit: toms, start, intervals" loading="lazy"></a><figcaption>Kit: toms, start, intervals</figcaption></figure></div>
+  <h3>A drum's settings</h3>
+  <p>In Settings, tap a drum for its size, its goal and Remove. The goal can be:</p>
+  <ul>
+    <li><b>Interval</b>: a set distance from the drum next to it, like a 4th.</li>
+    <li><b>Note</b>: a fixed note. The notes offered suit the drum's size.</li>
+    <li><b>By ear</b>: no goal; you decide by listening.</li>
+  </ul>
+  <p>Each goal you pick plays, so you hear it before you tune to it. In Heads, each head has its own goal; the bottom head against the top, from a 5th below to an octave above.</p>
+  <h3>Kit</h3>
+  <ul>
+    <li><b>Add a tom</b>, any size from 8&Prime; to 18&Prime;.</li>
+    <li><b>Start</b>: the tom the others count from (⚓).</li>
+    <li><b>Fit my toms</b>: hit your toms first, then this picks the intervals closest to how they sound now, so you turn the keys least.</li>
+    <li><b>Toms</b>: the interval between each tom: 5ths, 4ths, a major chord, 3rds or minor 3rds.</li>
+    <li>In Heads, <b>Bottom heads</b>: every drum's bottom against its top.</li>
+    <li><b>Clear plan</b>: back to no plan.</li>
+  </ul>
+  <p>With Pro, the kit, its readings and its plan are kept for next time.</p>
+
+  <h2 id="mic">The microphone</h2>
+  <div class="fig"><figure><a href="../img/guide/tuner-mic.jpg" target="_blank"><img src="../img/guide/tuner-mic.jpg" alt="Choose the microphone" loading="lazy"></a><figcaption>Choose the microphone</figcaption></figure></div>
+  <p>Tap the microphone to choose which one listens: the phone's own, or a USB or wired one. Phones have several mics; if hits are missed or a kick reads wrong, try another.</p>
+  <p>The strip beside it shows what the mic hears, with a mark for each hit. The <b>eraser</b> clears the notes heard so far; the plan stays.</p>
+
+  <h2 id="tips">Tips</h2>
+  <ul>
+    <li>Hit at your usual strength, in the middle, and let each hit ring before the next.</li>
+    <li>Tune in a quiet room. Other drums ringing can confuse it.</li>
+    <li>On a backline kit, often all you need is the toms sounding good together: hit each tom, try <b>Fit my toms</b>, and turn each a little towards green.</li>
+  </ul>
+
+  <h2 id="pro">Free and Pro</h2>
+  <table>
+    <thead><tr><th>Free</th><th>Pro adds</th></tr></thead>
+    <tbody>
+      <tr><td>The drum's real note: note, Hz, cents</td><td>Heads (top and bottom heads apart)</td></tr>
+      <tr><td>Ring, Steady and Clean</td><td>Lugs (lug by lug)</td></tr>
+      <tr><td>Your kit drawn from the throne; add and size drums</td><td>Kit memory (the kit's readings kept)</td></tr>
+      <tr><td>The pitch filter, the room-noise adjustment</td><td>Goals and intervals: the plan, Start, Fit my toms, bottom heads</td></tr>
+      <tr><td></td><td>Hearing the goals (reference tones)</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Pro is one payment, no subscription. Everything is unlocked for 14 days: on Android from the first time you open the app, on iPhone from when you tap Start free trial. Without Pro, the kit's readings and plan are kept and come back with Pro.</p>
+
+  <footer>
+    <a href="../">Drum Multitool</a>
+    <a href="../guide/">User guide</a>
+    <a href="../privacy/">Privacy policy</a>
+    <a href="mailto:drummultitool@gmail.com">Contact</a>
+  </footer>
+</main>
+</body>
+</html>

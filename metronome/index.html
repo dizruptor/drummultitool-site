@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metronome: Drum Multitool user guide</title>
+<meta name="description" content="How Drum Multitool's metronome works: setting the tempo, beats and accents, notes per beat and swing, the click sounds, voice count, volume and screen flash, gap bars, and what's free and what's Pro.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+main { max-width: 860px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 8px; }
+h2 { scroll-margin-top: 16px; }
+.top { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: start; margin: 20px 0; }
+@media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } }
+.shot { position: relative; width: 100%; max-width: 300px; margin: 0 auto; }
+.shot img { width: 100%; display: block; border-radius: 22px; border: 2px solid #5a463f; }
+.shot .n { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #1a1210; }
+ol.key { list-style: none; padding: 0; margin: 0; }
+ol.key li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #ffb4a0; color: #1a1210; font-weight: 700; font-size: 12px; }
+.pro { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0 5px; vertical-align: 2px; margin-left: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 8px 0 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.sounds { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.sounds li { background: var(--band); border: 1px solid var(--line); border-radius: 16px; padding: 2px 10px; font-size: .92rem; }
+h2 { clear: both; padding-top: 6px; }
+.fig { float: right; width: 220px; margin: 4px 0 16px 26px; }
+.fig img, .shots img { width: 100%; display: block; border-radius: 16px; border: 2px solid #5a463f; }
+figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; margin: 14px 0 20px; clear: both; }
+.after { clear: both; }
+@media (max-width: 600px) { .fig { float: none; width: 75%; margin: 12px auto; } .shots { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="../icon.png" alt="">
+    <div>
+      <h1>Metronome</h1>
+      <p class="lead muted">A metronome made for drummers: any tempo, any count, accents, subdivisions, swing, and a click you can hear over a kit.</p>
+    </div>
+  </div>
+  <p class="muted"><a href="../guide/">User guide</a> › Metronome · Written for version 0.1.366.</p>
+
+  <nav class="toc">
+    <a href="#screen">The screen</a><a href="#tempo">Tempo</a><a href="#beats">Beats and accents</a><a href="#subs">Notes per beat and swing</a>
+    <a href="#sound">The sound</a><a href="#levels">Volume and flash</a><a href="#gap">Gap bars</a><a href="#playing">Playing</a>
+    <a href="#songs">Songs and setlists</a><a href="#pro">Free and Pro</a>
+  </nav>
+
+  <h2 id="screen">The screen</h2>
+  <div class="top">
+    <div class="shot">
+      <img src="../img/guide/metronome.jpg" alt="The metronome screen, numbered">
+      <span class="n" style="left:57%;top:24.6%">1</span>
+      <span class="n" style="left:30.8%;top:35.5%">2</span>
+      <span class="n" style="left:61%;top:42.9%">3</span>
+      <span class="n" style="left:22%;top:9.4%">4</span>
+      <span class="n" style="left:61%;top:9.4%">5</span>
+      <span class="n" style="left:87%;top:9.4%">6</span>
+      <span class="n" style="left:15%;top:16.4%">7</span>
+      <span class="n" style="left:20%;top:65%">8</span>
+      <span class="n" style="left:85%;top:16.4%">9</span>
+      <span class="n" style="left:79%;top:65%">10</span>
+      <span class="n" style="left:50%;top:69.1%">11</span>
+      <span class="n" style="left:3.5%;top:82.5%">12</span>
+      <span class="n" style="left:27.5%;top:88.2%">13</span>
+      <span class="n" style="left:61%;top:94.7%">14</span>
+    </div>
+    <ol class="key">
+      <li><span class="n">1</span><span><b>The knob.</b> Drag it round the ring to set the tempo. The line in it swings in time, like a pendulum.</span></li>
+      <li><span class="n">2</span><span><b>− and +</b>: one bpm a tap; hold to keep going.</span></li>
+      <li><span class="n">3</span><span><b>The tempo</b>, in beats per minute. Tap the middle of the dial in time to set it by tapping.</span></li>
+      <li><span class="n">4</span><span><b>Beats per bar</b>, and what counts as a beat.</span></li>
+      <li><span class="n">5</span><span><b>The click sound.</b></span></li>
+      <li><span class="n">6</span><span><b>Notes per beat</b>: just the beats, or 8ths, triplets, 16ths and more.</span></li>
+      <li><span class="n">7</span><span><b>Beat volume.</b></span></li>
+      <li><span class="n">8</span><span><b>Screen flash</b> on each beat: how bright. ⚡ turns it on or off.</span></li>
+      <li><span class="n">9</span><span><b>Volume of the notes between the beats.</b></span></li>
+      <li><span class="n">10</span><span><b>Swing</b>: how much. ≈ turns it on or off.</span></li>
+      <li><span class="n">11</span><span><b>The beats.</b> Tap one for accent, normal, soft or silent.</span></li>
+      <li><span class="n">12</span><span><b>Click or voice count</b>, and the balance between them.</span></li>
+      <li><span class="n">13</span><span><b>Gap bars</b>: on or off, then how many bars play and how many are silent.</span></li>
+      <li><span class="n">14</span><span><b>Start and stop.</b></span></li>
+    </ol>
+  </div>
+  <p class="muted">Along the top are the app's tools: the metronome, patterns, setlists and the tuner, then ⓘ for help, the app's colour, backup and Pro.</p>
+
+  <h2 id="tempo">Tempo</h2>
+  <ul>
+    <li><b>Drag the knob</b> round the ring: one turn is 40 bpm. Anywhere from 20 to 400 bpm.</li>
+    <li><b>− and +</b> change it one bpm at a time; hold either to keep going.</li>
+    <li><b>Tap tempo</b>: tap the middle of the dial, where the finger is, along with the music. From the second tap it follows you, and it averages your last few taps.</li>
+    <li>You can change the tempo while it plays.</li>
+  </ul>
+
+  <h2 id="beats">Beats and accents</h2>
+  <ul>
+    <li><b>Tap 4/4</b> to choose 1 to 12 beats in a bar, counted in quarter notes (/4), eighths (/8) or halves (/2).</li>
+    <li><b>The beat tiles</b> show one tile per beat. Tap a tile to step it through four levels, and each lights up as its beat plays:</li>
+  </ul>
+  <div class="shots"><figure><a href="../img/guide/metronome-meter.jpg" target="_blank"><img src="../img/guide/metronome-meter.jpg" alt="Tap 4/4: beats in a bar, and the beat's note" loading="lazy"></a><figcaption>Tap 4/4: beats in a bar, and the beat's note</figcaption></figure><figure><a href="../img/guide/metronome-beats.jpg" target="_blank"><img src="../img/guide/metronome-beats.jpg" alt="Accent, soft, normal and silent beats" loading="lazy"></a><figcaption>Accent, soft, normal and silent beats</figcaption></figure></div>
+  <p>Silent beats are handy for practising: leave only beat 1, or only 2 and 4, and keep the time yourself.</p>
+
+  <h2 id="subs">Notes per beat and swing</h2>
+  <div class="shots"><figure><a href="../img/guide/metronome-notes.jpg" target="_blank"><img src="../img/guide/metronome-notes.jpg" alt="Tap the note: how many notes in each beat" loading="lazy"></a><figcaption>Tap the note: how many notes in each beat</figcaption></figure><figure><a href="../img/guide/metronome-swing.jpg" target="_blank"><img src="../img/guide/metronome-swing.jpg" alt="8ths with swing on: ≈ lit" loading="lazy"></a><figcaption>8ths with swing on: ≈ lit</figcaption></figure></div>
+  <ul>
+    <li><b>Tap the note</b> at the top right to play just the beats, or to split each beat into 2 (8ths), 3 (triplets), 4 (16ths), 5, 6, 7 or 8 notes.</li>
+    <li><b>Rests inside the beat</b><span class="pro">PRO</span>: in the same sheet, tap a note within the beat to make it a rest. That gives you gallops and other figures, such as an 8th and two 16ths.</li>
+    <li><b>Swing</b> works with 2 or 4 notes per beat. Tap ≈ (bottom right) to turn it on, and use the slider above it for how much, from a light lilt to a full triplet feel.</li>
+  </ul>
+
+  <h2 id="sound">The sound</h2>
+  <div class="fig"><figure><a href="../img/guide/metronome-sound.jpg" target="_blank"><img src="../img/guide/metronome-sound.jpg" alt="Tap the sound's icon: 15 sounds" loading="lazy"></a><figcaption>Tap the sound's icon: 15 sounds</figcaption></figure></div>
+  <p>Tap the icon at the top to choose the click. There are 15, from sharp clicks that cut through a loud kit to softer, warmer sounds:</p>
+  <ul class="sounds">
+    <li>Wood</li><li>Beep</li><li>Shaker</li><li>Bongos</li><li>Cowbell</li><li>Clap</li><li>Woodblock</li><li>Slit drum</li>
+    <li>Conga</li><li>Tambourine</li><li>Triangle</li><li>Xylophone</li><li>Balafon</li><li>Wooden metronome</li><li>Mokugyo</li>
+  </ul>
+  <p>The accent, the beats and the notes between each have their own level, and most sounds change tone too, so you can tell them apart.</p>
+  <p><b>Voice count</b><span class="pro">PRO</span>: the slider above the gap bars goes from the click (♪, left) to the beats counted aloud ("one, two, three, four", up to 12; right). In the middle both play at full; slide either way to make the other quieter, for a strong click with a soft count or the other way round. Tap an icon to jump to its end. Without Pro it stays at the click.</p>
+
+  <h2 id="levels">Volume and flash</h2>
+  <ul>
+    <li><b>Left, top</b>: the volume of the beats.</li>
+    <li><b>Right, top</b>: the volume of the notes between the beats, so 16ths can sit quietly under a strong beat.</li>
+    <li><b>Left, bottom</b>: the whole screen flashes on each beat, as brightly as you set it. Tap ⚡ to turn the flash on or off. Useful when you can't hear the click, or for a band member who's watching rather than listening.</li>
+  </ul>
+
+  <h2 id="gap">Gap bars<span class="pro">PRO</span></h2>
+  <div class="fig"><figure><a href="../img/guide/metronome-gap.jpg" target="_blank"><img src="../img/guide/metronome-gap.jpg" alt="3 bars play, then 1 is silent" loading="lazy"></a><figcaption>3 bars play, then 1 is silent</figcaption></figure></div>
+  <p>Gap bars test your own time. The metronome plays some bars, then goes silent for some bars, and comes back in. If you've kept time, you'll land right with it.</p>
+  <ol>
+    <li>Turn on the switch at the left of the gap row.</li>
+    <li>Set the bars that play (the speaker) and the bars that are silent (the crossed-out speaker), each 1 to 16.</li>
+    <li>Press Start. During the silent bars, the beat tiles still light, as outlines, so you can check where you are.</li>
+  </ol>
+
+  <h2 id="playing">Playing</h2>
+  <ul>
+    <li><b>Start</b> and <b>Stop</b> with the big button at the bottom.</li>
+    <li>It keeps playing with the screen off or while you use another app. On Android, Stop is in the notification; on iPhone, Stop is on the lock screen.</li>
+    <li>It plays alongside other apps' music, so you can play along to a track with the click.</li>
+    <li>Everything you change, you can change while it plays, and the app remembers it for next time.</li>
+  </ul>
+
+  <h2 id="songs">Songs and setlists</h2>
+  <div class="fig"><figure><a href="../img/guide/setlists-strip.jpg" target="_blank"><img src="../img/guide/setlists-strip.jpg" alt="Playing a setlist: the strip on the metronome" loading="lazy"></a><figcaption>Playing a setlist: the strip on the metronome</figcaption></figure></div>
+  <p>The metronome as you've set it (tempo, beats, sound and the rest) can be saved as a song in <b>Setlists</b>, the tab after Patterns, so each song in your set starts at its own tempo and feel. See <a href="../setlists/">Setlists</a>. Put songs in order in a setlist<span class="pro">PRO</span> and play it: a strip on the metronome shows the song now and the next, with ◀ ▶ to move between them.</p>
+
+  <h2 id="pro">Free and Pro</h2>
+  <table>
+    <thead><tr><th>Free</th><th>Pro adds</th></tr></thead>
+    <tbody>
+      <tr><td>The tempo dial, tap tempo, − and +, the pendulum</td><td>Voice count (the beats spoken)</td></tr>
+      <tr><td>1 to 12 beats in /4, /8 or /2</td><td>Gap bars (silent bars to test your time)</td></tr>
+      <tr><td>Just the beats, or 2 to 8 notes per beat; swing</td><td>Rests inside the beat (gallops and other figures)</td></tr>
+      <tr><td>Accent, normal, soft or silent on each beat</td><td></td></tr>
+      <tr><td>Beat and subdivision volume, the screen flash</td><td></td></tr>
+      <tr><td>Every click sound</td><td></td></tr>
+      <tr><td>Plays with the screen off and in other apps</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Pro is one payment, no subscription. Everything is unlocked for 14 days: on Android from the first time you open the app, on iPhone from when you tap Start free trial. Settings made with Pro are kept without it, and play without the Pro parts.</p>
+
+  <footer>
+    <a href="../">Drum Multitool</a>
+    <a href="../guide/">User guide</a>
+    <a href="../privacy/">Privacy policy</a>
+    <a href="mailto:drummultitool@gmail.com">Contact</a>
+  </footer>
+</main>
+</body>
+</html>

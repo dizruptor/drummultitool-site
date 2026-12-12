@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns: Drum Multitool user guide</title>
+<meta name="description" content="How Drum Multitool's pattern editor works: writing drum parts in the grid, the score and whole-song views, playing and looping, arranging bars, song sections, the pattern library, and what's free and what's Pro.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+main { max-width: 860px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 8px; }
+h2 { scroll-margin-top: 16px; }
+.top { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 28px; align-items: start; margin: 20px 0; }
+@media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } }
+.shot { position: relative; width: 100%; max-width: 330px; margin: 0 auto; }
+.shot img { width: 100%; display: block; border-radius: 22px; border: 2px solid #5a463f; }
+.shot .n { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #1a1210; }
+ol.key { list-style: none; padding: 0; margin: 0; }
+ol.key li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #ffb4a0; color: #1a1210; font-weight: 700; font-size: 13px; }
+.views { display: grid; gap: 14px; margin: 12px 0; }
+@media (min-width: 640px) { .views { grid-template-columns: repeat(3, 1fr); } }
+.card { background: var(--band); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card p { margin: 0; font-size: .95rem; }
+.pro { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0 5px; vertical-align: 2px; margin-left: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 8px 0 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+td.no { color: var(--muted); }
+.labels td { width: 33%; }
+ol.steps { padding-left: 22px; }
+ol.steps li { margin: 4px 0; }
+.keys { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 10px 0; }
+.k { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; background: var(--band); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .95rem; }
+.sw { height: 36px; border-radius: 8px; background: #241a17; position: relative; }
+.strip { position: absolute; left: 7px; right: 7px; top: 5px; height: 4px; border-radius: 2px; }
+@media (max-width: 600px) {
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  table.stack td { border: 0; padding: 2px 0; }
+  table.stack td:first-child { font-weight: 600; }
+  table.stack td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); }
+}
+h2 { clear: both; padding-top: 6px; }
+.fig { float: right; width: 220px; margin: 4px 0 16px 26px; }
+.fig img, .shots img { width: 100%; display: block; border-radius: 16px; border: 2px solid #5a463f; }
+figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; margin: 14px 0 20px; clear: both; }
+.after { clear: both; }
+@media (max-width: 600px) { .fig { float: none; width: 75%; margin: 12px auto; } .shots { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="../icon.png" alt="">
+    <div>
+      <h1>Patterns</h1>
+      <p class="lead muted">Write drum parts, hear them on real drum kits, and build them into whole songs.</p>
+    </div>
+  </div>
+  <p class="muted"><a href="../guide/">User guide</a> › Patterns · Written for version 0.1.366.</p>
+
+  <nav class="toc">
+    <a href="#screen">The screen</a><a href="#views">Three views</a><a href="#write">Writing notes</a><a href="#play">Playing</a><a href="#kits">Drum kits</a>
+    <a href="#loop">Looping</a><a href="#arrange">Arranging bars</a><a href="#sections">Sections</a><a href="#where">What works where</a>
+    <a href="#marks">Colours and marks</a><a href="#library">Your patterns</a><a href="#setlists">In a setlist</a><a href="#pro">Free and Pro</a>
+  </nav>
+
+  <h2 id="screen">The screen</h2>
+  <p>Here's the pattern editor in score view, with its controls numbered.</p>
+  <div class="top">
+    <div class="shot">
+      <img src="../img/guide/patterns-score.jpg" alt="The pattern editor in score view, numbered">
+      <span class="n" style="left:53%;top:7.8%">1</span>
+      <span class="n" style="left:33%;top:7.8%">2</span>
+      <span class="n" style="left:47%;top:13.4%">3</span>
+      <span class="n" style="left:3%;top:10.2%">4</span>
+      <span class="n" style="left:2.5%;top:21%">5</span>
+      <span class="n" style="left:10.5%;top:83.3%">6</span>
+      <span class="n" style="left:38%;top:83.3%">7</span>
+      <span class="n" style="left:55%;top:83.3%">8</span>
+      <span class="n" style="left:84%;top:83.3%">9</span>
+      <span class="n" style="left:62%;top:94.8%">10</span>
+    </div>
+    <ol class="key">
+      <li><span class="n">1</span><span><b>The view</b>: the grid (rows), the score (four squares) or the whole song (nine squares).</span></li>
+      <li><span class="n">2</span><span><b>The pattern's name.</b> Tap it, or the line under it, for your patterns.</span></li>
+      <li><span class="n">3</span><span><b>Groove colour.</b> Bars with the same colour play the same groove. Grey is a one-off, like a fill or an ending.</span></li>
+      <li><span class="n">4</span><span><b>Section label</b>: where a part of the song starts (In for intro, V for verse…).</span></li>
+      <li><span class="n">5</span><span><b>The play position</b>, outlined in orange: where Play starts, or what's playing now.</span></li>
+      <li><span class="n">6</span><span><b>Tempo.</b> Tap for the tempo dial, tap tempo, and the click on or off.</span></li>
+      <li><span class="n">7</span><span><b>Loop</b> on or off. With bars selected, it loops those.</span></li>
+      <li><span class="n">8</span><span><b>Drum kit.</b> Tap to change the drum sounds.</span></li>
+      <li><span class="n">9</span><span><b>Undo and redo</b>: every note, bar and section change.</span></li>
+      <li><span class="n">10</span><span><b>Play and stop</b>, with ‹ › either side to step. Hold ‹ or › to keep going.</span></li>
+    </ol>
+  </div>
+  <p class="muted">The wave between the tempo and the loop is <b>swing</b>: lit when it's on; tap it for 8ths or 16ths, light to full triplet. </p>
+
+  <h2 id="views">Three views of one pattern</h2>
+  <div class="shots"><figure><a href="../img/guide/patterns-grid.jpg" target="_blank"><img src="../img/guide/patterns-grid.jpg" alt="Grid, with the notation above" loading="lazy"></a><figcaption>Grid, with the notation above</figcaption></figure><figure><a href="../img/guide/patterns-score.jpg" target="_blank"><img src="../img/guide/patterns-score.jpg" alt="Score: every bar, small" loading="lazy"></a><figcaption>Score: every bar, small</figcaption></figure><figure><a href="../img/guide/patterns-song.jpg" target="_blank"><img src="../img/guide/patterns-song.jpg" alt="Whole song: a block per bar" loading="lazy"></a><figcaption>Whole song: a block per bar</figcaption></figure></div>
+  <div class="views">
+    <div class="card"><h3>Grid</h3><p>Where you write notes: a row for each drum, bar after bar. The notation can sit above it<span class="pro">PRO</span>; drag the handle between them to give either more room.</p></div>
+    <div class="card"><h3>Score<span class="pro">PRO</span></h3><p>Every bar, small, four to a row, drawn as dots. For finding your way round a song and arranging its bars. Notes can't be changed here.</p></div>
+    <div class="card"><h3>Whole song<span class="pro">PRO</span></h3><p>The same as the score, smaller still: twelve bars to a row as coloured blocks, so you see the song's shape at a glance.</p></div>
+  </div>
+  <p>Double-tap any bar in the score or the whole song to open the grid at that bar.</p>
+
+  <h2 id="write">Writing notes (grid)</h2>
+  <ul>
+    <li><b>Tap a cell</b> for a hit. Tap again for an accent, again for a ghost note, and once more to clear it. You hear each one as you tap.</li>
+    <li><b>Hold a cell</b> to give the hit a flam, drag or buzz roll, to pick another sound for that one hit<span class="pro">PRO</span> (ride bell, cross-stick…), or to split the beat: 16ths, triplets, fives… for that beat or the whole bar.</li>
+    <li><b>Tap a bar number</b> for its time signature.</li>
+    <li><b>⊕</b> over a bar duplicates it; <b>⌫</b> clears its notes.</li>
+    <li><b>Tap a row's name</b> (SN, BD…) for its sound and volume, and M to mute it or S to hear it alone. A muted row's name turns red, a solo one amber.</li>
+    <li><b>Pinch</b> to make the cells bigger or smaller.</li>
+    <li>The rows go in the order of a drum staff: crash, open hi-hat, hi-hat, ride, toms, snare, floor tom, bass drum, hi-hat foot.</li>
+    <li>In the notation<span class="pro">PRO</span>, the notes light up as they play; tap a bar there to go to it.</li>
+  </ul>
+  <div class="shots"><figure><a href="../img/guide/patterns-hold.jpg" target="_blank"><img src="../img/guide/patterns-hold.jpg" alt="Hold a cell: flam, drag, buzz, the beat's split" loading="lazy"></a><figcaption>Hold a cell: flam, drag, buzz, the beat's split</figcaption></figure><figure><a href="../img/guide/patterns-meter.jpg" target="_blank"><img src="../img/guide/patterns-meter.jpg" alt="Tap a bar number: its time signature" loading="lazy"></a><figcaption>Tap a bar number: its time signature</figcaption></figure><figure><a href="../img/guide/patterns-row.jpg" target="_blank"><img src="../img/guide/patterns-row.jpg" alt="Tap a row's name: its sound, volume, mute and solo" loading="lazy"></a><figcaption>Tap a row's name: its sound, volume, mute and solo</figcaption></figure></div>
+
+  <h2 id="play">Playing</h2>
+  <ul>
+    <li><b>Play</b> starts at the cursor in the grid (the blue line), or at the bar outlined in orange in the score.</li>
+    <li><b>‹ ›</b> move a cell in the grid, and a bar in the score and the whole song, while it plays too: then the bar playing finishes first, and the score lights the bar it goes to next.</li>
+    <li><b>Tap a bar in the score while it plays</b> and it carries on from that bar, without stopping.</li>
+    <li>The views follow along: the score scrolls to the bar that's playing.</li>
+    <li>Open another pattern while one plays and the new one starts at the next bar line.</li>
+    <li><b>The click</b>: tap the tempo, then the metronome at the top left of its sheet, to hear a click with the pattern.</li>
+    <li>It keeps playing with the screen off or while you use another app.</li>
+    <li>On the phone's own speaker, deep drums are helped along: the app plays their overtones, which a phone speaker can play, in place of the bass it can't. To hear them as they are, turn off phone speaker mode in ⓘ. Headphones and other speakers never get it.</li>
+  </ul>
+  <div class="shots"><figure><a href="../img/guide/patterns-tempo.jpg" target="_blank"><img src="../img/guide/patterns-tempo.jpg" alt="Tap the tempo: the dial, tap tempo, the click" loading="lazy"></a><figcaption>Tap the tempo: the dial, tap tempo, the click</figcaption></figure><figure><a href="../img/guide/patterns-swing.jpg" target="_blank"><img src="../img/guide/patterns-swing.jpg" alt="Tap the wave: swing, 8ths or 16ths" loading="lazy"></a><figcaption>Tap the wave: swing, 8ths or 16ths</figcaption></figure></div>
+
+  <h2 id="kits">Drum kits</h2>
+  <div class="fig"><figure><a href="../img/guide/patterns-kit.jpg" target="_blank"><img src="../img/guide/patterns-kit.jpg" alt="Tap the kit's name to change it" loading="lazy"></a><figcaption>Tap the kit's name to change it</figcaption></figure></div>
+  <p>Tap the kit's name in the bottom row to hear the pattern on another kit. Each pattern keeps its own kit.</p>
+  <ul>
+    <li><b>Studio</b> and <b>Analog</b> come free.</li>
+    <li><b>Rock</b>, <b>Jazz</b>, <b>Room</b>, <b>Dance</b>, <b>Trap</b> and <b>80s</b><span class="pro">PRO</span>.</li>
+  </ul>
+  <p>Every kit is made from real recordings, with soft, normal and hard hits, so ghost notes and accents sound like a drummer playing them.</p>
+
+  <h2 id="loop">Looping</h2>
+  <div class="fig"><figure><a href="../img/guide/patterns-loop.jpg" target="_blank"><img src="../img/guide/patterns-loop.jpg" alt="Bars 5 to 10 looped: tinted, the loop button lit" loading="lazy"></a><figcaption>Bars 5 to 10 looped: tinted, the loop button lit</figcaption></figure></div>
+  <p>A loop plays some bars over and over, for practice. It's kept with the pattern.</p>
+  <h3>From selected bars (easiest)</h3>
+  <ol class="steps">
+    <li>Open the score.</li>
+    <li>Hold the first bar until it turns blue, then slide to the last bar you want.</li>
+    <li>Tap the loop button in the bottom row. Those bars are tinted.</li>
+    <li>Press Play: it starts at the loop's first bar.</li>
+  </ol>
+  <h3>From the loop button</h3>
+  <p>With nothing selected, the loop button loops the bar you're on. Then, in the grid, tap bar numbers: a bar outside the loop stretches it to there, a bar inside loops just that bar. The loop can change while it plays. Tap the loop button again to turn it off.</p>
+
+  <h2 id="arrange">Arranging bars (score and whole song)</h2>
+  <div class="fig"><figure><a href="../img/guide/patterns-select.jpg" target="_blank"><img src="../img/guide/patterns-select.jpg" alt="Six bars selected: their buttons at the top" loading="lazy"></a><figcaption>Six bars selected: their buttons at the top</figcaption></figure></div>
+  <ol class="steps">
+    <li><b>Select:</b> hold a bar, then slide to the last one. Near the top or bottom edge the view scrolls. Or tap a section's letter to select the whole section.</li>
+    <li>The top row becomes the selection's buttons: ✕ to let go, <b>copy</b>, <b>duplicate</b>, <b>section</b> (the tag), <b>new pattern</b> from these bars, and <b>delete</b>.</li>
+    <li><b>Move:</b> hold inside the selection and drag. A blue line shows where the bars will land. You can do it while it plays: the bar playing carries on, and the new order follows.</li>
+    <li><b>Paste:</b> after copy, tap any bar to paste after it, even in another pattern.</li>
+    <li>Every change can be undone.</li>
+  </ol>
+
+  <h2 id="sections">Sections</h2>
+  <div class="fig"><figure><a href="../img/guide/patterns-section.jpg" target="_blank"><img src="../img/guide/patterns-section.jpg" alt="The tag: song parts, letters, + and the wand" loading="lazy"></a><figcaption>The tag: song parts, letters, + and the wand</figcaption></figure></div>
+  <p>Sections are the parts of a song: intro, verse, chorus and so on. They show as labels at the start of each section.</p>
+  <ol class="steps">
+    <li>Select the bars, or tap a label to select its section.</li>
+    <li>Tap the <b>tag</b>, then pick a song part, or a letter (A, B, C…), or <b>+</b> for a new letter.</li>
+    <li>A part that comes more than once is numbered in order: In, V1, PC, C1, V2, C2, O. Move or delete one and the others renumber.</li>
+    <li>The <b>wand</b> takes away the labels you set and goes back to the app's own guess.</li>
+  </ol>
+  <table class="labels">
+    <tr><td><b>In</b> Intro</td><td><b>PV</b> Pre-verse</td><td><b>V</b> Verse</td></tr>
+    <tr><td><b>PC</b> Pre-chorus</td><td><b>C</b> Chorus</td><td><b>PoC</b> Post-chorus</td></tr>
+    <tr><td><b>B</b> Bridge</td><td><b>I</b> Instrumental</td><td><b>S</b> Solo</td></tr>
+    <tr><td><b>G</b> Guitar solo</td><td><b>K</b> Keys solo</td><td><b>Bs</b> Bass solo</td></tr>
+    <tr><td><b>D</b> Drum solo</td><td><b>Vp</b> Vamp</td><td><b>O</b> Outro</td></tr>
+  </table>
+  <p class="muted">Hold a label in the app to see its name. If you don't set any, the app guesses sections from the grooves, so a groove that comes back gets its letter again (A B A C). A MusicXML file's rehearsal marks come in as labels when they read as one ("Verse 2", "Chorus", "Middle 8"); a plain letter stays a letter. Files you export carry the words.</p>
+
+  <h2 id="where">What works where</h2>
+  <table class="stack">
+    <thead><tr><th>To do this</th><th>Grid</th><th>Score and whole song</th></tr></thead>
+    <tbody>
+      <tr><td>Add or change a note</td><td data-l="Grid">Tap a cell</td><td data-l="Score and song" class="no">No</td></tr>
+      <tr><td>Play from a bar</td><td data-l="Grid">Tap a cell there, then Play</td><td data-l="Score and song">Tap the bar</td></tr>
+      <tr><td>Open the grid at a bar</td><td data-l="Grid" class="no">–</td><td data-l="Score and song">Double-tap the bar</td></tr>
+      <tr><td>Select bars</td><td data-l="Grid" class="no">No</td><td data-l="Score and song">Hold a bar, slide to the last one</td></tr>
+      <tr><td>Move bars</td><td data-l="Grid" class="no">No</td><td data-l="Score and song">Select, then drag</td></tr>
+      <tr><td>Copy and paste bars</td><td data-l="Grid" class="no">No</td><td data-l="Score and song">Select → copy → tap a bar</td></tr>
+      <tr><td>Duplicate</td><td data-l="Grid">⊕ over a bar</td><td data-l="Score and song">Select → duplicate</td></tr>
+      <tr><td>Clear a bar's notes</td><td data-l="Grid">⌫ over the bar</td><td data-l="Score and song" class="no">No</td></tr>
+      <tr><td>Delete bars</td><td data-l="Grid" class="no">No</td><td data-l="Score and song">Select → delete</td></tr>
+      <tr><td>Loop bars</td><td data-l="Grid">Loop, then tap bar numbers</td><td data-l="Score and song">Select → loop</td></tr>
+      <tr><td>Set a section</td><td data-l="Grid" class="no">No</td><td data-l="Score and song">Select → tag</td></tr>
+      <tr><td>Time signature, beat split</td><td data-l="Grid">Tap a bar number; hold a cell</td><td data-l="Score and song" class="no">No</td></tr>
+      <tr><td>New pattern from some bars</td><td data-l="Grid" class="no">No</td><td data-l="Score and song">Select → new pattern</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="marks">Colours and marks</h2>
+  <div class="keys">
+    <div class="k"><div class="sw" style="outline:3px solid #ffb4a0;outline-offset:-3px"></div><span><b>Orange outline</b>: the play position.</span></div>
+    <div class="k"><div class="sw" style="outline:2px solid #1976d2;outline-offset:-2px"></div><span><b>Blue ring</b>: selected bars.</span></div>
+    <div class="k"><div class="sw" style="background:#5a3f36"></div><span><b>Tinted bar</b>: in the loop.</span></div>
+    <div class="k"><div class="sw"><div class="strip" style="background:#1d9e75"></div></div><span><b>Colour strip</b> or <b>block</b>: the bar's groove. Same colour, same groove. A paler block is that groove ending in a fill.</span></div>
+    <div class="k"><div class="sw"><div class="strip" style="background:#9a8c86"></div></div><span><b>Grey</b>: a one-off bar, like an intro or an ending.</span></div>
+    <div class="k"><div class="sw" style="display:grid;place-items:center;color:#ffb4a0;opacity:.4;letter-spacing:4px">• • •</div><span><b>Faded dots</b>: the same as the bar before.</span></div>
+    <div class="k"><div class="sw" style="display:grid;place-items:center;color:#ffb4a0;font-weight:600">6/8</div><span><b>Time signature</b>, shown only where it changes.</span></div>
+  </div>
+  <p class="muted">Prefer it like printed music? In ⓘ, under the colours, pick the score on paper: black notes on white, cymbals as crosses, and the notation black on white too. Dark, the notation is dark as well.</p>
+
+  <h2 id="library">Your patterns</h2>
+  <div class="fig"><figure><a href="../img/guide/patterns-library.jpg" target="_blank"><img src="../img/guide/patterns-library.jpg" alt="Your patterns, then the examples" loading="lazy"></a><figcaption>Your patterns, then the examples</figcaption></figure></div>
+  <ul>
+    <li><b>Tap the pattern's name</b> to open your patterns. Everything saves as you go.</li>
+    <li><b>Hold the name</b> and the library opens with that pattern selected, ready to rename, copy or tag.</li>
+    <li><b>New</b>: name the pattern at the top of the sheet, or keep the name it suggests.</li>
+    <li><b>▶</b> plays a pattern without opening it; tap the card to open it.</li>
+    <li><b>★</b> your favourites; the ★ chip shows only those.</li>
+    <li><b>Hold a card</b> to select several: rename, copy, tag, export or delete them.</li>
+    <li><b>Tags</b>: the chips at the top show one tag at a time. Search finds names and tags. Sort by last changed, name or tempo.</li>
+    <li><b>Import</b> MusicXML<span class="pro">PRO</span> from notation software such as MuseScore, several files at once, or share a file to the app from another app. Export works the same way.</li>
+    <li><b>Examples</b> come with the app. Change one and it's saved as your own.</li>
+  </ul>
+
+  <h2 id="setlists">Patterns in a setlist</h2>
+  <p>In a setlist, a pattern plays through once: its last hits ring out, it stops, and the next song is ready to start. With the loop on it goes round as usual, so you can drill a section. The view button then sits in the setlist strip and steps through grid, score and song.</p>
+
+  <h2 id="pro">Free and Pro</h2>
+  <table>
+    <thead><tr><th>Free</th><th>Pro adds</th></tr></thead>
+    <tbody>
+      <tr><td>The grid, every row, accents, ghosts, flams, drags and buzz rolls</td><td>The score and whole-song views</td></tr>
+      <tr><td>Time signatures and beat splits, bar by bar</td><td>Patterns of any length</td></tr>
+      <tr><td>Swing, loop, click, tempo, undo</td><td>As many patterns as you like</td></tr>
+      <tr><td>Row volume, mute and solo; a sound for each row</td><td>Notation</td></tr>
+      <tr><td>The Studio and Analog kits</td><td>The Rock, Jazz, Room, Dance, Trap and 80s kits</td></tr>
+      <tr><td>Your patterns: tags, favourites, search</td><td>A sound for each hit (ride bell, cross-stick…)</td></tr>
+      <tr><td>3 patterns of up to 4 bars</td><td>MusicXML import and export</td></tr>
+      <tr><td>The 8 example grooves, to play</td><td>Change the examples once you have 3 patterns</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Pro is one payment, no subscription. Everything is unlocked for 14 days: on Android from the first time you open the app, on iPhone from when you tap Start free trial. Nothing you make is ever deleted: without Pro, a longer pattern opens at its first 4 bars, and it all comes back with Pro.</p>
+
+  <footer>
+    <a href="../">Drum Multitool</a>
+    <a href="../guide/">User guide</a>
+    <a href="../privacy/">Privacy policy</a>
+    <a href="mailto:drummultitool@gmail.com">Contact</a>
+  </footer>
+</main>
+</body>
+</html>

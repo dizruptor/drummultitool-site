@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setlists: Drum Multitool user guide</title>
+<meta name="description" content="How Drum Multitool's setlists work: saving metronome settings and patterns as songs, putting them in order, playing a set, and sharing setlists.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+main { max-width: 860px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 8px; }
+h2 { scroll-margin-top: 16px; }
+.top { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: start; margin: 20px 0; }
+@media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } }
+.shot { position: relative; width: 100%; max-width: 300px; margin: 0 auto; }
+.shot img { width: 100%; display: block; border-radius: 22px; border: 2px solid #5a463f; }
+.shot .n { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #1a1210; }
+ol.key { list-style: none; padding: 0; margin: 0; }
+ol.key li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #ffb4a0; color: #1a1210; font-weight: 700; font-size: 12px; }
+.pro { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0 5px; vertical-align: 2px; margin-left: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 8px 0 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.sounds { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.sounds li { background: var(--band); border: 1px solid var(--line); border-radius: 16px; padding: 2px 10px; font-size: .92rem; }
+h2 { clear: both; padding-top: 6px; }
+.fig { float: right; width: 220px; margin: 4px 0 16px 26px; }
+.fig img, .shots img { width: 100%; display: block; border-radius: 16px; border: 2px solid #5a463f; }
+figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; margin: 14px 0 20px; clear: both; }
+.after { clear: both; }
+@media (max-width: 600px) { .fig { float: none; width: 75%; margin: 12px auto; } .shots { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="../icon.png" alt="">
+    <div>
+      <h1>Setlists</h1>
+      <p class="lead muted">Every song in your set ready at its own tempo and feel, or as a pattern, in the order you play them.</p>
+    </div>
+  </div>
+  <p class="muted"><a href="../guide/">User guide</a> › Setlists · Written for version 0.1.366.</p>
+
+  <nav class="toc">
+    <a href="#songs">Songs</a><a href="#lists">Setlists</a><a href="#playing">Playing a set</a><a href="#patterns">Patterns in a set</a><a href="#sharing">Sharing</a><a href="#pro">Free and Pro</a>
+  </nav>
+
+  <h2 id="songs">Songs</h2>
+  <div class="fig"><figure><a href="../img/guide/setlists-songs.jpg" target="_blank"><img src="../img/guide/setlists-songs.jpg" alt="The Songs tab" loading="lazy"></a><figcaption>The Songs tab</figcaption></figure></div>
+  <p>A <b>song</b> is either the metronome as you've set it (tempo, beats, accents, notes per beat, swing, the sound, voice count, gap bars) or one of your patterns. Songs live in the <b>Setlists</b> tab, the third one along the top.</p>
+  <ul>
+    <li><b>Save the metronome as a song</b>: set the metronome for the song first, then tap this and give it a name.</li>
+    <li><b>Add a pattern</b>: pick one of your patterns. The song points to the pattern, so changes you make to the pattern are in the song too.</li>
+    <li>Each song shows its tempo and time signature, and its note if it has one.</li>
+  </ul>
+  <h3 class="after">A song's options</h3>
+  <div class="fig"><figure><a href="../img/guide/setlists-song.jpg" target="_blank"><img src="../img/guide/setlists-song.jpg" alt="Tap a song for its options" loading="lazy"></a><figcaption>Tap a song for its options</figcaption></figure></div>
+  <p>Tap a song for:</p>
+  <ul>
+    <li><b>Load into the metronome</b>: sets the metronome to it, ready to play.</li>
+    <li><b>Update it to the metronome's settings now</b>: change the metronome, then keep that in the song.</li>
+    <li><b>Rename</b>, and <b>Add a note</b>: a short reminder, like "2 bars count-in, starts on the ride". It shows while you play the set.</li>
+    <li><b>Add to a setlist</b>, and <b>Delete</b>.</li>
+  </ul>
+  <p>Loading a song keeps your own beat volume and screen flash, so a song never comes in too loud.</p>
+
+  <h2 id="lists">Setlists<span class="pro">PRO</span></h2>
+  <p>A <b>setlist</b> is songs in the order you play them. A song can be in as many setlists as you like; change it once and it's changed in all of them.</p>
+  <ol class="steps">
+    <li>In the Setlists tab, tap <b>Setlists</b>, then <b>New setlist</b>, and name it.</li>
+    <li>Tap <b>Add songs</b>, then tap songs in the order you want them. Each gets its number as you tap. Then <b>Add</b>.</li>
+    <li>Drag a song by its handle (═) to move it.</li>
+    <li>⋮ on a song: rename it, change its note, or take it out of this setlist (the song itself stays).</li>
+    <li>⋮ at the top: rename the setlist, save it as a file to share, or delete it.</li>
+  </ol>
+  <div class="shots"><figure><a href="../img/guide/setlists-lists.jpg" target="_blank"><img src="../img/guide/setlists-lists.jpg" alt="Your setlists" loading="lazy"></a><figcaption>Your setlists</figcaption></figure><figure><a href="../img/guide/setlists-setlist.jpg" target="_blank"><img src="../img/guide/setlists-setlist.jpg" alt="A setlist, in order" loading="lazy"></a><figcaption>A setlist, in order</figcaption></figure><figure><a href="../img/guide/setlists-add.jpg" target="_blank"><img src="../img/guide/setlists-add.jpg" alt="Add songs, in the order you tap them" loading="lazy"></a><figcaption>Add songs, in the order you tap them</figcaption></figure></div>
+
+  <h2 id="playing">Playing a set</h2>
+  <p>Tap <b>▶</b> beside a setlist (or at the top of its page). The app goes to the metronome or the pattern editor with the first song loaded, and a strip across the top shows where you are.</p>
+  <ul>
+    <li>The strip shows the song's number and name, then the next song, then the song's note if it has one.</li>
+    <li><b>◀ ▶</b> move to the song before or after. Moving loads the song and stops whatever was playing; it never starts by itself, so you count in when you're ready.</li>
+    <li><b>Tap the song's name</b> on the strip to see the whole setlist, the current song marked. Tap any song there to jump to it.</li>
+    <li><b>Change a song as you go</b>: if you change the tempo or anything else, the strip says "Changed since it was loaded" and shows <b>Save</b>. Tap it to keep the change in the song, or just move on and it's forgotten.</li>
+    <li><b>✕</b> leaves the setlist.</li>
+  </ul>
+  <div class="shots"><figure><a href="../img/guide/setlists-strip.jpg" target="_blank"><img src="../img/guide/setlists-strip.jpg" alt="The strip on the metronome" loading="lazy"></a><figcaption>The strip on the metronome</figcaption></figure><figure><a href="../img/guide/setlists-jump.jpg" target="_blank"><img src="../img/guide/setlists-jump.jpg" alt="Tap the name: the whole setlist" loading="lazy"></a><figcaption>Tap the name: the whole setlist</figcaption></figure><figure><a href="../img/guide/setlists-changed.jpg" target="_blank"><img src="../img/guide/setlists-changed.jpg" alt="Changed: Save keeps it" loading="lazy"></a><figcaption>Changed: Save keeps it</figcaption></figure></div>
+
+  <h2 id="patterns">Patterns in a set</h2>
+  <p>A pattern song opens in the pattern editor, with the strip in place of the top row. It plays through once: its last hits ring out, it stops, and the next song is loaded, ready to play. With the pattern's loop on it goes round as usual, so you can drill a section before moving on. Changes you make to a pattern save to the pattern as always.</p>
+
+  <h2 id="sharing">Sharing setlists<span class="pro">PRO</span></h2>
+  <ul>
+    <li><b>Save as a file to share</b> (⋮ on the setlist) makes one file with every song in it, and the patterns its pattern songs use. Send it by message or email, or keep it in your files.</li>
+    <li><b>Open a setlist file</b> (in the Setlists tab) brings it in, songs and patterns. A pattern with the same name as one you already have isn't replaced.</li>
+    <li>Your songs and setlists are in the app's backup too (in ⓘ).</li>
+  </ul>
+
+  <h2 id="pro">Free and Pro</h2>
+  <table>
+    <thead><tr><th>Free</th><th>Pro adds</th></tr></thead>
+    <tbody>
+      <tr><td>3 songs (metronome settings or patterns)</td><td>As many songs as you like</td></tr>
+      <tr><td></td><td>Setlists, and playing a set with the strip</td></tr>
+      <tr><td></td><td>Setlist files: saving one, opening someone else's</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Pro is one payment, no subscription. Everything is unlocked for 14 days: on Android from the first time you open the app, on iPhone from when you tap Start free trial. Nothing you make is ever deleted: without Pro, songs past the first 3 are kept, marked PRO, and come back with Pro.</p>
+
+  <footer>
+    <a href="../">Drum Multitool</a>
+    <a href="../guide/">User guide</a>
+    <a href="../privacy/">Privacy policy</a>
+    <a href="mailto:drummultitool@gmail.com">Contact</a>
+  </footer>
+</main>
+</body>
+</html>
