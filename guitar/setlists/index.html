@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setlists: Guitar Multitool user guide</title>
+<meta name="description" content="How songs and setlists work in Guitar Multitool: saving the metronome as a song, adding tabs, playing a set, sharing setlists, and what's free and what's Pro.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+main { max-width: 860px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 8px; }
+h2 { scroll-margin-top: 16px; }
+.top { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 28px; align-items: start; margin: 20px 0; }
+@media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } }
+.shot { position: relative; width: 100%; max-width: 330px; margin: 0 auto; }
+.shot img { width: 100%; display: block; border-radius: 22px; border: 2px solid #4a4130; }
+.shot .n { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #17130b; }
+ol.key { list-style: none; padding: 0; margin: 0; }
+ol.key li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e9c46a; color: #17130b; font-weight: 700; font-size: 13px; }
+.views { display: grid; gap: 14px; margin: 12px 0; }
+@media (min-width: 640px) { .views { grid-template-columns: repeat(3, 1fr); } }
+.card { background: var(--band); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card p { margin: 0; font-size: .95rem; }
+.pro { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0 5px; vertical-align: 2px; margin-left: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 8px 0 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+td.no { color: var(--muted); }
+.labels td { width: 33%; }
+ol.steps { padding-left: 22px; }
+ol.steps li { margin: 4px 0; }
+.keys { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 10px 0; }
+.k { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; background: var(--band); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .95rem; }
+.sw { height: 36px; border-radius: 8px; background: #1e1910; position: relative; }
+.strip { position: absolute; left: 7px; right: 7px; top: 5px; height: 4px; border-radius: 2px; }
+@media (max-width: 600px) {
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  table.stack td { border: 0; padding: 2px 0; }
+  table.stack td:first-child { font-weight: 600; }
+  table.stack td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); }
+}
+h2 { clear: both; padding-top: 6px; }
+.fig { float: right; width: 220px; margin: 4px 0 16px 26px; }
+.fig img, .shots img { width: 100%; display: block; border-radius: 16px; border: 2px solid #4a4130; }
+figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; margin: 14px 0 20px; clear: both; }
+.after { clear: both; }
+@media (max-width: 600px) { .fig { float: none; width: 75%; margin: 12px auto; } .shots { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+.wide { max-width: 520px; margin: 14px 0; }
+.wide img { width: 100%; display: block; border-radius: 12px; border: 2px solid #4a4130; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="../icon.png" alt="">
+    <div>
+      <h1>Setlists</h1>
+      <p class="lead muted">Every song in your set ready at its own tempo, or as a tab, in the order you play them.</p>
+    </div>
+  </div>
+  <p class="muted"><a href="../">Guitar Multitool</a> › Setlists · Written for version 0.1.791.</p>
+
+  <nav class="toc">
+    <a href="#songs">Songs</a><a href="#lists">Setlists</a><a href="#playing">Playing a set</a><a href="#tabs">Tabs in a set</a><a href="#sharing">Sharing</a><a href="#pro">Free and Pro</a>
+  </nav>
+
+  <h2 id="songs">Songs</h2>
+  <div class="fig"><figure><a href="../img/guide/setlists-songs.jpg" target="_blank"><img src="../img/guide/setlists-songs.jpg" alt="The Songs page" loading="lazy"></a><figcaption>The Songs page</figcaption></figure></div>
+  <p>A <b>song</b> is either the metronome as you've set it, or one of your tabs.</p>
+  <ul>
+    <li><b>Save the metronome as a song</b>: set the metronome for the song first, then tap this and name it.</li>
+    <li><b>Add tabs</b>: opens your library. Tap the tabs you want, then <b>Add</b>. Change a tab later, and the song has the change too.</li>
+  </ul>
+  <h3 class="after">A song's options</h3>
+  <div class="fig"><figure><a href="../img/guide/setlists-song.jpg" target="_blank"><img src="../img/guide/setlists-song.jpg" alt="Tap a song for its options" loading="lazy"></a><figcaption>Tap a song for its options</figcaption></figure></div>
+  <ul>
+    <li><b>Load into the metronome</b>: ready to play. Your own beat volume and screen flash stay as they are.</li>
+    <li><b>Update it to the metronome's settings now</b>: change the metronome, then keep that in the song.</li>
+    <li><b>Rename</b>, and <b>Add a note</b>, like "Capo 2". The note shows while you play the set.</li>
+    <li><b>Add to a setlist</b><span class="pro">PRO</span>, and <b>Delete</b>.</li>
+  </ul>
+  <p>The first two are for metronome songs only.</p>
+
+  <h2 id="lists">Setlists<span class="pro">PRO</span></h2>
+  <ol class="steps">
+    <li>Tap <b>Setlists</b>, then <b>New setlist</b>, and name it.</li>
+    <li><b>+ Songs</b> adds from your songs, <b>+ Tabs</b> from your library. Tap them in the order you want, then <b>Add</b>.</li>
+    <li>Drag a song by its handle (═) to move it.</li>
+    <li>⋮ on a song: rename it, change its note, or take it out of this setlist. The song itself stays.</li>
+    <li>⋮ at the top: rename the setlist, save it as a file, or delete it.</li>
+  </ol>
+  <div class="shots"><figure><a href="../img/guide/setlists-lists.jpg" target="_blank"><img src="../img/guide/setlists-lists.jpg" alt="Your setlists" loading="lazy"></a><figcaption>Your setlists</figcaption></figure><figure><a href="../img/guide/setlists-setlist.jpg" target="_blank"><img src="../img/guide/setlists-setlist.jpg" alt="A setlist, in order" loading="lazy"></a><figcaption>A setlist, in order</figcaption></figure><figure><a href="../img/guide/setlists-add.jpg" target="_blank"><img src="../img/guide/setlists-add.jpg" alt="+ Songs: in the order you tap them" loading="lazy"></a><figcaption>+ Songs: in the order you tap them</figcaption></figure><figure><a href="../img/guide/setlists-add-tabs.jpg" target="_blank"><img src="../img/guide/setlists-add-tabs.jpg" alt="+ Tabs: from your library" loading="lazy"></a><figcaption>+ Tabs: from your library</figcaption></figure></div>
+  <p><b>In it</b> marks what's in the setlist already. You can add it again. A song can be in several setlists: change it once and it's changed in all of them.</p>
+
+  <h2 id="playing">Playing a set</h2>
+  <p>Tap <b>▶</b> beside a setlist, or tap a song in it to start there. The song opens, and a strip across the top shows where you are.</p>
+  <ul>
+    <li>The strip shows this song, then the next one, then this song's note.</li>
+    <li><b>◀ ▶</b> go to the song before or after. It opens but doesn't start: press play when you're ready.</li>
+    <li><b>Tap the song's name</b> to see the whole setlist, and tap any song to jump to it.</li>
+    <li><b>Save</b> appears if you change the metronome during a song. Tap it to keep the change, or move on and it's forgotten.</li>
+    <li><b>✕</b> leaves the setlist.</li>
+  </ul>
+  <div class="shots"><figure><a href="../img/guide/setlists-strip.jpg" target="_blank"><img src="../img/guide/setlists-strip.jpg" alt="The strip on the metronome" loading="lazy"></a><figcaption>The strip on the metronome</figcaption></figure><figure><a href="../img/guide/setlists-changed.jpg" target="_blank"><img src="../img/guide/setlists-changed.jpg" alt="Changed: Save keeps it" loading="lazy"></a><figcaption>Changed: Save keeps it</figcaption></figure><figure><a href="../img/guide/setlists-jump.jpg" target="_blank"><img src="../img/guide/setlists-jump.jpg" alt="Tap the name: the whole setlist" loading="lazy"></a><figcaption>Tap the name: the whole setlist</figcaption></figure><figure><a href="../img/guide/setlists-tab.jpg" target="_blank"><img src="../img/guide/setlists-tab.jpg" alt="A tab in the set" loading="lazy"></a><figcaption>A tab in the set</figcaption></figure></div>
+
+  <h2 id="tabs">Tabs in a set</h2>
+  <p>A tab plays once through, lets its last notes ring, and goes back to its start. The setlist stays on it until you tap ▶ in the strip. With the tab's loop on, it goes round as usual. Changes you make to a tab are saved in the tab, as always.</p>
+
+  <h2 id="sharing">Sharing setlists<span class="pro">PRO</span></h2>
+  <ul>
+    <li><b>Save as a file to share</b> (⋮ in the setlist) makes one file with every song in it, and its tabs.</li>
+    <li><b>Open a setlist file</b> (on the Setlists page) adds it to yours. A tab you already have by the same name isn't replaced.</li>
+    <li>Your songs and setlists are also in the app's backup, in ⓘ.</li>
+  </ul>
+
+  <h2 id="pro">Free and Pro</h2>
+  <table>
+    <thead><tr><th>Free</th><th>Pro adds</th></tr></thead>
+    <tbody>
+      <tr><td>3 songs (metronome settings or tabs)</td><td>As many songs as you like</td></tr>
+      <tr><td></td><td>Setlists, and playing a set</td></tr>
+      <tr><td></td><td>Setlist files: saving and opening them</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Pro is one payment, no subscription. You can try everything for 14 days first: on Android it starts by itself, on iPhone when you tap Start free trial. Nothing you make is ever deleted: without Pro, songs past the first 3 are kept, marked PRO, and come back with Pro.</p>
+
+  <footer>
+    <a href="../">Guitar Multitool</a>
+    <a href="../privacy/">Privacy policy</a>
+    <a href="mailto:drummultitool@gmail.com">Contact</a>
+  </footer>
+</main>
+</body>
+</html>

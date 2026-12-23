@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuner: Guitar Multitool user guide</title>
+<meta name="description" content="How Guitar Multitool's strobe tuner works: reading the strobe and the meter, Auto and the string buttons, 25 tunings and your own, a pickup or USB input, and what's free and what's Pro.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+main { max-width: 860px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 8px; }
+h2 { scroll-margin-top: 16px; }
+.top { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 28px; align-items: start; margin: 20px 0; }
+@media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } }
+.shot { position: relative; width: 100%; max-width: 330px; margin: 0 auto; }
+.shot img { width: 100%; display: block; border-radius: 22px; border: 2px solid #4a4130; }
+.shot .n { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #17130b; }
+ol.key { list-style: none; padding: 0; margin: 0; }
+ol.key li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e9c46a; color: #17130b; font-weight: 700; font-size: 13px; }
+.views { display: grid; gap: 14px; margin: 12px 0; }
+@media (min-width: 640px) { .views { grid-template-columns: repeat(3, 1fr); } }
+.card { background: var(--band); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card p { margin: 0; font-size: .95rem; }
+.pro { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0 5px; vertical-align: 2px; margin-left: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 8px 0 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+td.no { color: var(--muted); }
+.labels td { width: 33%; }
+ol.steps { padding-left: 22px; }
+ol.steps li { margin: 4px 0; }
+.keys { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 10px 0; }
+.k { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; background: var(--band); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .95rem; }
+.sw { height: 36px; border-radius: 8px; background: #1e1910; position: relative; }
+.strip { position: absolute; left: 7px; right: 7px; top: 5px; height: 4px; border-radius: 2px; }
+@media (max-width: 600px) {
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  table.stack td { border: 0; padding: 2px 0; }
+  table.stack td:first-child { font-weight: 600; }
+  table.stack td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); }
+}
+h2 { clear: both; padding-top: 6px; }
+.fig { float: right; width: 220px; margin: 4px 0 16px 26px; }
+.fig img, .shots img { width: 100%; display: block; border-radius: 16px; border: 2px solid #4a4130; }
+figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; margin: 14px 0 20px; clear: both; }
+.after { clear: both; }
+@media (max-width: 600px) { .fig { float: none; width: 75%; margin: 12px auto; } .shots { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+.wide { max-width: 520px; margin: 14px 0; }
+.wide img { width: 100%; display: block; border-radius: 12px; border: 2px solid #4a4130; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="../icon.png" alt="">
+    <div>
+      <h1>Tuner</h1>
+      <p class="lead muted">A strobe that stands still when the string is in tune.</p>
+    </div>
+  </div>
+  <p class="muted"><a href="../">Guitar Multitool</a> › Tuner · Written for version 0.1.791.</p>
+
+  <nav class="toc">
+    <a href="#screen">The screen</a><a href="#tune">Tuning a string</a><a href="#strobe">The strobe</a><a href="#meter">The meter</a><a href="#tunings">Tunings</a><a href="#own">Your own tunings</a><a href="#mic">The microphone</a><a href="#pro">Free and Pro</a>
+  </nav>
+
+  <h2 id="screen">The screen</h2>
+  <div class="top">
+    <div class="shot">
+      <img src="../img/guide/tuner.jpg" alt="The tuner, numbered">
+      <span class="n" style="left:37%;top:9.6%">1</span>
+      <span class="n" style="left:47%;top:9.6%">2</span>
+      <span class="n" style="left:35%;top:28%">3</span>
+      <span class="n" style="left:36%;top:35.4%">4</span>
+      <span class="n" style="left:3.9%;top:41%">5</span>
+      <span class="n" style="left:96.1%;top:65.7%">6</span>
+      <span class="n" style="left:35.5%;top:77.8%">7</span>
+      <span class="n" style="left:86.5%;top:77.8%">8</span>
+      <span class="n" style="left:33.3%;top:84.6%">9</span>
+    </div>
+    <ol class="key">
+      <li><span class="n">1</span><span><b>Strobe or meter.</b></span></li>
+      <li><span class="n">2</span><span><b>The microphone</b>, or another input.</span></li>
+      <li><span class="n">3</span><span><b>The note</b> it hears. Green is in tune.</span></li>
+      <li><span class="n">4</span><span><b>How far off</b>, in cents: + is sharp, − is flat. 100 cents is one fret.</span></li>
+      <li><span class="n">5</span><span><b>The strobe.</b></span></li>
+      <li><span class="n">6</span><span><b>Input level</b>: how loud the tuner hears you.</span></li>
+      <li><span class="n">7</span><span><b>The tuning.</b> Tap it for the others.</span></li>
+      <li><span class="n">8</span><span><b>Auto</b> finds the string you play.</span></li>
+      <li><span class="n">9</span><span><b>The strings.</b> Tap one to tune only that one; hold it to hear its note <span class="pro">PRO</span>.</span></li>
+    </ol>
+  </div>
+
+  <h2 id="tune">Tuning a string</h2>
+  <ol class="steps">
+    <li>Play one string and let it ring.</li>
+    <li>Turn the peg until the stripes stand still and the note goes green.</li>
+    <li>Play the next string: <b>Auto</b> follows you.</li>
+  </ol>
+  <ul>
+    <li><b>In a noisy room</b>, or with a string that's far off, tap its button. The tuner stays on that string until you tap it again, or tap Auto.</li>
+    <li><b>Hold a string button</b><span class="pro">PRO</span> to hear its note. Low strings sound an octave up, so the phone's speaker can play them.</li>
+    <li>The number shows whole cents while you turn the peg, and half cents once the string is steady. <b>≈</b> means a rough reading: the string is still far off.</li>
+  </ul>
+
+  <h2 id="strobe">The strobe</h2>
+  <ul>
+    <li><b>Standing still</b>: in tune.</li>
+    <li><b>Moving right</b>: sharp, so loosen the string.</li>
+    <li><b>Moving left</b>: flat, so tighten it.</li>
+    <li>The slower it moves, the closer you are.</li>
+  </ul>
+  <p>The top row is the note itself; the rows below are its overtones, with finer stripes. A row fades when the tuner can't hear that part of the sound. Watch the top row first.</p>
+
+  <h2 id="meter">The meter</h2>
+  <div class="fig"><figure><a href="../img/guide/tuner-meter.jpg" target="_blank"><img src="../img/guide/tuner-meter.jpg" alt="6 cents sharp: ◀ says tune down" loading="lazy"></a><figcaption>6 cents sharp: ◀ says tune down</figcaption></figure></div>
+  <p>Tap the arc at the top left for an LED meter, from 50 cents flat to 50 cents sharp. The arrow shows which way to tune: <b>▶</b> up, <b>◀</b> down. In tune, the middle lamp and both arrows go green.</p>
+
+  <h2 id="tunings">Tunings</h2>
+  <div class="fig"><figure><a href="../img/guide/tuner-library.jpg" target="_blank"><img src="../img/guide/tuner-library.jpg" alt="Tap the tuning's name" loading="lazy"></a><figcaption>Tap the tuning's name</figcaption></figure></div>
+  <p>There are 25 tunings to choose from: standard and lowered, drop, open, DADGAD, 7-string, baritone and more. The notes that differ from standard are in amber.</p>
+  <ul>
+    <li><b>Chromatic</b> has no strings: it finds any note, for any instrument.</li>
+    <li><b>Acoustic tempered</b> is standard tuning with each string a few cents flat, for sweeter chords.</li>
+    <li>With a tuning that has cents in it, in tune means at those cents: just get the strobe to stand still.</li>
+  </ul>
+
+  <h2 id="own">Your own tunings<span class="pro">PRO</span></h2>
+  <div class="fig"><figure><a href="../img/guide/tuner-edit.jpg" target="_blank"><img src="../img/guide/tuner-edit.jpg" alt="Making a tuning" loading="lazy"></a><figcaption>Making a tuning</figcaption></figure></div>
+  <ul>
+    <li><b>+</b> at the bottom of the list starts a new one. Or tap ⋮ on any tuning, then <b>Copy</b>.</li>
+    <li><b>For each string</b>, − and + change the note, then the cents. Tap the cents to type them, such as −12.5.</li>
+    <li><b>+ ↓</b> adds a lower string and <b>+ ↑</b> a higher one, up to 12. ✕ takes one out.</li>
+    <li><b>✓</b> saves it and sets the tuner to it.</li>
+    <li>The other two buttons at the bottom of the list open a tunings file, and save all of yours as one to share.</li>
+  </ul>
+
+  <h2 id="mic">The microphone</h2>
+  <div class="fig"><figure><a href="../img/guide/tuner-mic.jpg" target="_blank"><img src="../img/guide/tuner-mic.jpg" alt="Tap the microphone to choose the input" loading="lazy"></a><figcaption>Tap the microphone to choose the input</figcaption></figure></div>
+  <p>The phone chooses its own microphone. Tap its name at the top to choose another, such as a USB audio interface or a wired headset. An electric guitar plugged in this way tunes best, as the tuner then hears only the guitar.</p>
+  <p>The microphone is on only while the tuner is on screen. Nothing is recorded or sent anywhere.</p>
+
+  <h2 id="pro">Free and Pro</h2>
+  <table>
+    <thead><tr><th>Free</th><th>Pro adds</th></tr></thead>
+    <tbody>
+      <tr><td>The strobe and the meter</td><td>Your own tunings, with cents for each string</td></tr>
+      <tr><td>Chromatic and all 25 tunings</td><td>Tunings files: opening and saving them</td></tr>
+      <tr><td>Auto and the string buttons</td><td>Hearing a string's note</td></tr>
+      <tr><td>USB and wired inputs</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Pro is one payment, no subscription. You can try everything for 14 days first: on Android it starts by itself, on iPhone when you tap Start free trial. Tunings you made stay yours without Pro: you can still tune to them.</p>
+
+  <footer>
+    <a href="../">Guitar Multitool</a>
+    <a href="../privacy/">Privacy policy</a>
+    <a href="mailto:drummultitool@gmail.com">Contact</a>
+  </footer>
+</main>
+</body>
+</html>

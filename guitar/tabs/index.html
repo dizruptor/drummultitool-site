@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs: Guitar Multitool user guide</title>
+<meta name="description" content="How Guitar Multitool's tab editor works: writing notes and techniques, playing and looping, the music above the tab, sections, your library, importing Guitar Pro files, and what's free and what's Pro.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+main { max-width: 860px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 8px; }
+h2 { scroll-margin-top: 16px; }
+.top { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 28px; align-items: start; margin: 20px 0; }
+@media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } }
+.shot { position: relative; width: 100%; max-width: 330px; margin: 0 auto; }
+.shot img { width: 100%; display: block; border-radius: 22px; border: 2px solid #4a4130; }
+.shot .n { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #17130b; }
+ol.key { list-style: none; padding: 0; margin: 0; }
+ol.key li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e9c46a; color: #17130b; font-weight: 700; font-size: 13px; }
+.views { display: grid; gap: 14px; margin: 12px 0; }
+@media (min-width: 640px) { .views { grid-template-columns: repeat(3, 1fr); } }
+.card { background: var(--band); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card p { margin: 0; font-size: .95rem; }
+.pro { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0 5px; vertical-align: 2px; margin-left: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 8px 0 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+td.no { color: var(--muted); }
+.labels td { width: 33%; }
+ol.steps { padding-left: 22px; }
+ol.steps li { margin: 4px 0; }
+.keys { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 10px 0; }
+.k { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; background: var(--band); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .95rem; }
+.sw { height: 36px; border-radius: 8px; background: #1e1910; position: relative; }
+.strip { position: absolute; left: 7px; right: 7px; top: 5px; height: 4px; border-radius: 2px; }
+@media (max-width: 600px) {
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  table.stack td { border: 0; padding: 2px 0; }
+  table.stack td:first-child { font-weight: 600; }
+  table.stack td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); }
+}
+h2 { clear: both; padding-top: 6px; }
+.fig { float: right; width: 220px; margin: 4px 0 16px 26px; }
+.fig img, .shots img { width: 100%; display: block; border-radius: 16px; border: 2px solid #4a4130; }
+figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; margin: 14px 0 20px; clear: both; }
+.after { clear: both; }
+@media (max-width: 600px) { .fig { float: none; width: 75%; margin: 12px auto; } .shots { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+.wide { max-width: 520px; margin: 14px 0; }
+.wide img { width: 100%; display: block; border-radius: 12px; border: 2px solid #4a4130; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="../icon.png" alt="">
+    <div>
+      <h1>Tabs</h1>
+      <p class="lead muted">Write a riff, a solo or a whole song, and hear it played as you write.</p>
+    </div>
+  </div>
+  <p class="muted"><a href="../">Guitar Multitool</a> › Tabs · Written for version 0.1.791.</p>
+
+  <nav class="toc">
+    <a href="#screen">The screen</a><a href="#write">Writing notes</a><a href="#marks">Techniques</a><a href="#rhythm">Rhythm and bars</a><a href="#play">Playing</a>
+    <a href="#sound">Sound</a><a href="#loop">Looping</a><a href="#tuning">Tuning</a><a href="#music">Notation</a><a href="#views">Score and song</a>
+    <a href="#library">Your tabs</a><a href="#files">Guitar Pro files</a><a href="#setlists">In a setlist</a><a href="#pro">Free and Pro</a>
+  </nav>
+
+  <h2 id="screen">The screen</h2>
+  <div class="top">
+    <div class="shot">
+      <img src="../img/guide/tabs-main.jpg" alt="The tab editor, numbered">
+      <span class="n" style="left:56.5%;top:7%">1</span>
+      <span class="n" style="left:24%;top:7.6%">2</span>
+      <span class="n" style="left:97%;top:14%">3</span>
+      <span class="n" style="left:50%;top:46.8%">4</span>
+      <span class="n" style="left:6.3%;top:47%">5</span>
+      <span class="n" style="left:15.5%;top:47%">6</span>
+      <span class="n" style="left:34%;top:47%">7</span>
+      <span class="n" style="left:49.6%;top:47%">8</span>
+      <span class="n" style="left:1.6%;top:68%">9</span>
+      <span class="n" style="left:9%;top:84.6%">10</span>
+      <span class="n" style="left:22.8%;top:84.6%">11</span>
+      <span class="n" style="left:36.6%;top:84.6%">12</span>
+      <span class="n" style="left:52.3%;top:84.6%">13</span>
+      <span class="n" style="left:85%;top:84.6%">14</span>
+      <span class="n" style="left:50%;top:91.2%">15</span>
+    </div>
+    <ol class="key">
+      <li><span class="n">1</span><span><b>The view</b>: the tab, the score (four squares) or the whole song (nine squares).</span></li>
+      <li><span class="n">2</span><span><b>The tab's name.</b> Tap it for your tabs.</span></li>
+      <li><span class="n">3</span><span><b>The music</b><span class="pro">PRO</span>. Tap a bar to go to it.</span></li>
+      <li><span class="n">4</span><span><b>The handle.</b> Drag it to give the music or the tab more room.</span></li>
+      <li><span class="n">5</span><span><b>Zoom</b>: the tab three times as wide. Tap again to go back.</span></li>
+      <li><span class="n">6</span><span><b>The bar's number.</b> Tap it for the time signature, or to delete the bar.</span></li>
+      <li><span class="n">7</span><span><b>Copy the bar</b>: the copy goes right after it.</span></li>
+      <li><span class="n">8</span><span><b>Clear the bar's notes.</b></span></li>
+      <li><span class="n">9</span><span><b>The strings</b>, the thinnest at the top. Tap them to change the tuning.</span></li>
+      <li><span class="n">10</span><span><b>Tempo</b>, and the click.</span></li>
+      <li><span class="n">11</span><span><b>Swing.</b></span></li>
+      <li><span class="n">12</span><span><b>Loop</b> on or off.</span></li>
+      <li><span class="n">13</span><span><b>Sound</b>: the guitar, its tone and the room.</span></li>
+      <li><span class="n">14</span><span><b>Undo and redo.</b></span></li>
+      <li><span class="n">15</span><span><b>Play and stop</b>, with ‹ › to step back and on. Hold ‹ or › to keep going.</span></li>
+    </ol>
+  </div>
+  <p>The <b>blue line</b> is where you are: notes go in there, and Play starts there.</p>
+
+  <h2 id="write">Writing notes</h2>
+  <ol class="steps">
+    <li><b>Tap a spot on a string.</b> The pad comes up.</li>
+    <li><b>Tap the fret.</b> It goes in, and you hear it.</li>
+    <li><b>For a chord</b>, tap the next string at the same place and type its fret.</li>
+    <li><b>Tap ›</b> to move on, or tap the next spot.</li>
+  </ol>
+  <p>Drag the pad down, or tap its handle, to put it away.</p>
+  <div class="top">
+    <div class="shot">
+      <img src="../img/guide/tabs-pad.jpg" alt="The pad, numbered">
+      <span class="n" style="left:7.3%;top:71.8%">1</span>
+      <span class="n" style="left:85.5%;top:71.8%">2</span>
+      <span class="n" style="left:30%;top:76.4%">3</span>
+      <span class="n" style="left:30%;top:83%">4</span>
+      <span class="n" style="left:50%;top:88%">5</span>
+      <span class="n" style="left:64%;top:88%">6</span>
+      <span class="n" style="left:77.4%;top:88%">7</span>
+      <span class="n" style="left:91%;top:88%">8</span>
+      <span class="n" style="left:8.8%;top:93%">9</span>
+      <span class="n" style="left:22.5%;top:93%">10</span>
+      <span class="n" style="left:91%;top:93%">11</span>
+    </div>
+    <ol class="key">
+      <li><span class="n">1</span><span><b>Loop</b> the bar you're writing.</span></li>
+      <li><span class="n">2</span><span><b>Undo and redo.</b></span></li>
+      <li><span class="n">3</span><span><b>Techniques</b> for the note you're on (see below).</span></li>
+      <li><span class="n">4</span><span><b>Frets 0 to 9.</b></span></li>
+      <li><span class="n">5</span><span><b>Tie</b>: at the start of a bar, holds the notes before it over the bar line.</span></li>
+      <li><span class="n">6</span><span><b>The same chord again</b>, at the blue line.</span></li>
+      <li><span class="n">7</span><span><b>Split this beat</b>: 8ths, triplets, 16ths and more.</span></li>
+      <li><span class="n">8</span><span><b>Remove the note.</b> Hold it to clear the whole chord.</span></li>
+      <li><span class="n">9</span><span><b>x</b>: a dead note.</span></li>
+      <li><span class="n">10</span><span><b>Stop the string</b> here. Hold it to stop every string still ringing.</span></li>
+      <li><span class="n">11</span><span><b>10+</b>: frets 10 to 24, and back.</span></li>
+    </ol>
+  </div>
+  <p>A small dot in a button's corner means there's more if you <b>hold</b> it.</p>
+
+  <h2 id="marks">Techniques</h2>
+  <p>Go to a note, then tap a button above the frets. Tap it again to take it off.</p>
+  <figure class="wide"><img src="../img/guide/tabs-marks-crop.jpg" alt="A hammer-on, a slide, a bend and vibrato" loading="lazy"><figcaption>A hammer-on, a slide, a bend and vibrato</figcaption></figure>
+  <table>
+    <tbody>
+      <tr><td><b>h/p</b></td><td>Hammer-on or pull-off to the next note on the string.</td></tr>
+      <tr><td><b>/</b></td><td>Slide to the next note. Hold for slides into a note, or out of it.</td></tr>
+      <tr><td><b>↗</b></td><td>Bend, a full tone. Hold for bend and release, pre-bends, and ½, 1½ or 2 tones.</td></tr>
+      <tr><td><b>∿</b></td><td>Vibrato.</td></tr>
+      <tr><td><b>PM</b></td><td>Palm mute, on the whole chord. Hold for the whole bar, or to take the whole line off.</td></tr>
+      <tr><td><b>&lt;&gt;</b></td><td>Natural harmonic, on frets 4, 5, 7, 9, 12, 16, 19 and 24.</td></tr>
+      <tr><td><b>•---</b></td><td>Let ring, on the whole chord. Hold for the whole bar, or to take the whole line off.</td></tr>
+      <tr><td><b>T</b></td><td>Tapped.</td></tr>
+      <tr><td><b>&gt;</b></td><td>Accent. Tap again for a ghost note, and once more for a normal one.</td></tr>
+    </tbody>
+  </table>
+  <p>A note rings until the next note on its string, a stop mark, or the end of its bar. With let ring it can carry on to the end of the next bar.</p>
+  <div class="shots"><figure><a href="../img/guide/tabs-bend.jpg" target="_blank"><img src="../img/guide/tabs-bend.jpg" alt="Hold the bend: its shape, and how far" loading="lazy"></a><figcaption>Hold the bend: its shape, and how far</figcaption></figure><figure><a href="../img/guide/tabs-slide.jpg" target="_blank"><img src="../img/guide/tabs-slide.jpg" alt="Hold the slide: to the next note, in, or out" loading="lazy"></a><figcaption>Hold the slide: to the next note, in, or out</figcaption></figure></div>
+
+  <h2 id="rhythm">Rhythm and bars</h2>
+  <ul>
+    <li><b>Split a beat:</b> hold a spot on the tab, or tap the notes on the pad. Choose 1 to 8 notes, or 12. Each beat can be different.</li>
+    <li><b>Time signature:</b> tap the bar's number, choose, then tap ✓. Each bar can have its own.</li>
+    <li><b>Add a bar:</b> tap ⊕ over a bar to copy it. For an empty one, tap ⌫ over the copy.</li>
+    <li><b>Delete a bar:</b> tap its number, then the bin.</li>
+  </ul>
+  <div class="shots"><figure><a href="../img/guide/tabs-split.jpg" target="_blank"><img src="../img/guide/tabs-split.jpg" alt="Hold a spot: how its beat is split" loading="lazy"></a><figcaption>Hold a spot: how its beat is split</figcaption></figure><figure><a href="../img/guide/tabs-bar.jpg" target="_blank"><img src="../img/guide/tabs-bar.jpg" alt="Tap a bar's number: its time signature" loading="lazy"></a><figcaption>Tap a bar's number: its time signature</figcaption></figure></div>
+
+  <h2 id="play">Playing</h2>
+  <div class="fig"><figure><a href="../img/guide/tabs-tempo.jpg" target="_blank"><img src="../img/guide/tabs-tempo.jpg" alt="Tap the tempo: the dial and the click" loading="lazy"></a><figcaption>Tap the tempo: the dial and the click</figcaption></figure></div>
+  <ul>
+    <li><b>Play</b> starts at the blue line. A line moves along the tab and the music as it plays.</li>
+    <li><b>Tempo:</b> tap the number at the bottom left. Drag the knob round, use − and +, or tap the middle in time.</li>
+    <li><b>The click:</b> in the same panel, tap the metronome at the top left. You can change its sound, its notes per beat, which beats are loud, and have the beats counted aloud<span class="pro">PRO</span>.</li>
+    <li><b>Swing:</b> tap the waves for 8ths or 16ths, from light to full triplet.</li>
+    <li>The screen stays on while it plays. Leaving the app stops it, unless you turn on <b>Keep playing when I leave</b> in ⓘ.</li>
+  </ul>
+
+  <h2 id="sound">Sound</h2>
+  <div class="fig"><figure><a href="../img/guide/tabs-sound.jpg" target="_blank"><img src="../img/guide/tabs-sound.jpg" alt="The sound panel" loading="lazy"></a><figcaption>The sound panel</figcaption></figure></div>
+  <p>Tap the guitar's name at the bottom.</p>
+  <ul>
+    <li><b>Steel string</b> is free. <b>Nylon string</b> and <b>Clean electric</b><span class="pro">PRO</span>. All three are made from recordings of real guitars.</li>
+    <li><b>Tone</b>: darker to the left, brighter to the right.</li>
+    <li><b>Human</b>: how much like a player it sounds. To the left, every note is exact. To the right, it's looser.</li>
+    <li><b>Room</b>: dry, room, spring, plate or hall, and how much of it.</li>
+  </ul>
+  <p>You hear a slider's change when you let go. Double-tap a slider's heading to put it back. Each tab keeps its own sound.</p>
+
+  <h2 id="loop">Looping</h2>
+  <div class="fig"><figure><a href="../img/guide/tabs-loop.jpg" target="_blank"><img src="../img/guide/tabs-loop.jpg" alt="Bars 1 and 2 looped" loading="lazy"></a><figcaption>Bars 1 and 2 looped</figcaption></figure></div>
+  <ol class="steps">
+    <li>Go to a bar and tap the loop button. That bar repeats.</li>
+    <li>Tap another bar's number, or the bar in the music, to stretch the loop to it.</li>
+    <li>Tap a bar inside the loop to loop just that one.</li>
+    <li>Tap the loop button again to turn it off.</li>
+  </ol>
+  <p>You can change the loop while it plays. In the score<span class="pro">PRO</span>, select some bars and tap the loop button to loop them.</p>
+
+  <h2 id="tuning">Tuning</h2>
+  <div class="fig"><figure><a href="../img/guide/tabs-tuning.jpg" target="_blank"><img src="../img/guide/tabs-tuning.jpg" alt="Tap the strings: the tunings" loading="lazy"></a><figcaption>Tap the strings: the tunings</figcaption></figure></div>
+  <p>Tap the string names to change the tab's tuning. If the tab has notes, choose what to keep:</p>
+  <ul>
+    <li><b>Keep the notes</b>: it sounds the same, and the fret numbers move.</li>
+    <li><b>Keep the fret numbers</b>: your fingers stay where they are, and the sound changes.</li>
+  </ul>
+  <p>When the string names have an amber edge, the tuner is set to another tuning. Tap them, then <b>Tune</b> at the top, and the tuner changes to match the tab.</p>
+
+  <h2 id="music">Notation above the tab<span class="pro">PRO</span></h2>
+  <p>Tap the first view button again to change what's above the tab: notes and tab, notes only, or tab only.</p>
+  <div class="shots"><figure><a href="../img/guide/tabs-main.jpg" target="_blank"><img src="../img/guide/tabs-main.jpg" alt="Notes and tab" loading="lazy"></a><figcaption>Notes and tab</figcaption></figure><figure><a href="../img/guide/tabs-staff.jpg" target="_blank"><img src="../img/guide/tabs-staff.jpg" alt="Notes only" loading="lazy"></a><figcaption>Notes only</figcaption></figure><figure><a href="../img/guide/tabs-tabonly.jpg" target="_blank"><img src="../img/guide/tabs-tabonly.jpg" alt="Tab only" loading="lazy"></a><figcaption>Tab only</figcaption></figure></div>
+
+  <h2 id="views">The score and the whole song<span class="pro">PRO</span></h2>
+  <p>For finding your way round a song and arranging its bars. Notes are written in the tab. Bars that play alike have the same colour.</p>
+  <div class="shots"><figure><a href="../img/guide/tabs-score.jpg" target="_blank"><img src="../img/guide/tabs-score.jpg" alt="Score: every bar, small" loading="lazy"></a><figcaption>Score: every bar, small</figcaption></figure><figure><a href="../img/guide/tabs-song.jpg" target="_blank"><img src="../img/guide/tabs-song.jpg" alt="Whole song: a block per bar" loading="lazy"></a><figcaption>Whole song: a block per bar</figcaption></figure><figure><a href="../img/guide/tabs-select.jpg" target="_blank"><img src="../img/guide/tabs-select.jpg" alt="Four bars selected: their buttons at the top" loading="lazy"></a><figcaption>Four bars selected: their buttons at the top</figcaption></figure><figure><a href="../img/guide/tabs-section.jpg" target="_blank"><img src="../img/guide/tabs-section.jpg" alt="The label button: the parts of a song" loading="lazy"></a><figcaption>The label button: the parts of a song</figcaption></figure></div>
+  <ul>
+    <li><b>Tap a bar</b> and Play starts there. If it's already playing, it carries on from that bar.</li>
+    <li><b>Double-tap a bar</b> to open the tab there.</li>
+    <li><b>Hold a bar and slide</b> to select several. Tap a section's label to select the whole section.</li>
+    <li><b>With bars selected</b>, the buttons at the top copy them, duplicate them, label them, make a new tab from them, or delete them.</li>
+    <li><b>Paste:</b> after copying, tap a bar to paste after it.</li>
+    <li><b>Move:</b> hold inside the selection, then drag it to its new place.</li>
+    <li><b>Sections:</b> label the parts of a song, such as intro, verse or chorus. The numbers (V1, V2) look after themselves.</li>
+  </ul>
+
+  <h2 id="library">Your tabs</h2>
+  <div class="fig"><figure><a href="../img/guide/tabs-library.jpg" target="_blank"><img src="../img/guide/tabs-library.jpg" alt="Your tabs, then the examples" loading="lazy"></a><figcaption>Your tabs, then the examples</figcaption></figure></div>
+  <p>Tap the tab's name to open the library. Everything saves as you go.</p>
+  <ul>
+    <li><b>New</b>: choose the name, the time signature and how many bars.</li>
+    <li><b>▶</b> plays a tab without opening it. Tap the card to open it.</li>
+    <li><b>★</b> marks a favourite. The ★ button at the top shows only those.</li>
+    <li><b>Hold a card</b> to select it, and tap others to add them. Then tag, export or delete them. With just one selected, you can also rename or copy it.</li>
+    <li><b>Tags</b> show as buttons at the top. Search finds names and tags.</li>
+    <li><b>Examples</b> come with the app. Change one and it's saved as your own.</li>
+  </ul>
+
+  <h2 id="files">Guitar Pro and MusicXML files<span class="pro">PRO</span></h2>
+  <ul>
+    <li><b>Import:</b> tap Import in the library and pick a Guitar Pro (.gp3 to .gp) or MusicXML file. If it has several tracks, choose one. It opens as a tab of yours.</li>
+    <li><b>From another app:</b> share the file to Guitar Multitool, or open it with it.</li>
+    <li>If something in the file couldn't be kept, the app tells you.</li>
+    <li><b>Export:</b> hold a card, then tap the export button. It saves MusicXML, which other notation apps such as MuseScore can open.</li>
+  </ul>
+
+  <h2 id="setlists">Tabs in a setlist<span class="pro">PRO</span></h2>
+  <p>A tab in a setlist plays through once, lets its last notes ring, and stops. Go to the next song when you're ready. With the loop on, it keeps going round.</p>
+
+  <h2 id="pro">Free and Pro</h2>
+  <table>
+    <thead><tr><th>Free</th><th>Pro adds</th></tr></thead>
+    <tbody>
+      <tr><td>The tab editor with every technique</td><td>Notation above the tab</td></tr>
+      <tr><td>Time signatures and beat splits, bar by bar</td><td>The score and whole-song views</td></tr>
+      <tr><td>Tempo, swing, loop, click and undo</td><td>The beats counted aloud, and rests inside the click's beat</td></tr>
+      <tr><td>The steel string guitar, with Tone, Human and Room</td><td>The nylon string and clean electric guitars</td></tr>
+      <tr><td>3 tabs of up to 4 bars</td><td>As many tabs as you like, of any length</td></tr>
+      <tr><td>The library: tags, favourites and search</td><td>Guitar Pro and MusicXML import, MusicXML export</td></tr>
+      <tr><td>The examples</td><td>Setlists</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Pro is one payment, no subscription. You can try everything for 14 days first: on Android it starts by itself, on iPhone when you tap Start free trial. Nothing you make is ever deleted: without Pro, a longer tab opens at its first 4 bars, and it all comes back with Pro.</p>
+
+  <footer>
+    <a href="../">Guitar Multitool</a>
+    <a href="../privacy/">Privacy policy</a>
+    <a href="mailto:drummultitool@gmail.com">Contact</a>
+  </footer>
+</main>
+</body>
+</html>
